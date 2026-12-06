@@ -4,11 +4,11 @@
 # Calendar. To change what's here, add or edit the event in the calendar.
 
 events:
-- date: DEC 5, 2026
-  description: Born Fi' Dead  Chapters 1 & 2
 - date: DEC 12, 2026
   description: Born Fi' Dead Chapters 3 & 4
 - date: DEC 19, 2026
   description: KBC Short-form Reads
 - date: DEC 26, 2026
   description: Born Fi' Dead Chapters 5 & 6
+- date: JAN 2, 2027
+  description: Born Fi' Dead Chapters 7 & 8
