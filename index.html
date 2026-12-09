@@ -99,6 +99,34 @@
     </section>
     {% endif %}
 
+    <!-- Previous Reads Section -->
+    {% if site.data.previous-reads.books %}
+    <section class="previous-reads">
+        <div class="previous-reads-content">
+            <h2 class="section-title">Previous Reads</h2>
+
+            <p class="reading-intro">
+                The books we've worked our way through so far, newest first.
+            </p>
+
+            <div class="previous-reads-grid">
+                {% for book in site.data.previous-reads.books %}
+                <a href="{{ book.goodreads_link }}" target="_blank" rel="noopener" class="previous-read-card">
+                    <div class="previous-read-cover-wrap">
+                        <img src="{{ site.baseurl }}{{ book.image }}" alt="{{ book.title }} book cover" class="previous-read-cover" loading="lazy" decoding="async">
+                    </div>
+                    <div class="previous-read-meta">
+                        <span class="previous-read-title">{{ book.title }}</span>
+                        <span class="previous-read-author">{{ book.author }}</span>
+                        {% if book.dates %}<span class="previous-read-dates">{{ book.dates }}</span>{% endif %}
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
     <!-- Membership Guidelines Section -->
     <section class="membership">
         <div class="membership-content">
