@@ -649,6 +649,14 @@ body::after {
     text-align: center;
 }
 
+.previous-read-genre {
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #666666;
+}
+
 .previous-read-title {
     font-family: 'Libre Baskerville', serif;
     font-size: 17px;
@@ -719,6 +727,11 @@ body::after {
 
     .previous-read-dates {
         font-size: 12px;
+    }
+
+    .previous-read-genre {
+        font-size: 10px;
+        letter-spacing: 1px;
     }
 }
 

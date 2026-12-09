@@ -4,42 +4,49 @@
 # start a new one in current-reading.yml, and move its cover image out of
 # /images/book.jpg into /images/books/ so the next book can take that slot.
 #
-# "dates" is when the club actually read it, shown under the cover.
+# "dates" is when the club actually read it, and "genre" is the label shown
+# above the title. Both appear on the card.
 
 books:
 
   - title: "The Problem of Pain"
     author: "C.S. Lewis"
+    genre: "Theology"
     dates: "October – November 2026"
     image: "/images/books/problem-of-pain.jpg"
     goodreads_link: "https://www.goodreads.com/book/show/53571518-the-problem-of-pain"
 
   - title: "The Data Detective"
     author: "Tim Harford"
+    genre: "Statistics"
     dates: "August – October 2026"
     image: "/images/books/data-detective.jpg"
     goodreads_link: "https://www.goodreads.com/book/show/53605067-the-data-detective"
 
   - title: "Crime and Punishment"
     author: "Fyodor Dostoevsky"
+    genre: "Classic Fiction"
     dates: "June – August 2026"
     image: "/images/books/crime-and-punishment.jpg"
     goodreads_link: "https://www.goodreads.com/book/show/7144.Crime_and_Punishment"
 
   - title: "Men Who Hate Women"
     author: "Laura Bates"
+    genre: "Sociology"
     dates: "May – June 2026"
     image: "/images/books/men-who-hate-women.jpg"
     goodreads_link: "https://www.goodreads.com/en/book/show/48635408-men-who-hate-women"
 
   - title: "Why Nations Fail"
     author: "Daron Acemoglu and James A. Robinson"
+    genre: "Economics"
     dates: "March – April 2026"
     image: "/images/books/why-nations-fail.jpg"
     goodreads_link: "https://www.goodreads.com/book/show/12158480-why-nations-fail"
 
   - title: "The Righteous Mind"
     author: "Jonathan Haidt"
+    genre: "Social Psychology"
     dates: "January – February 2026"
     image: "/images/books/righteous-mind.jpg"
     goodreads_link: "https://www.goodreads.com/book/show/11324722-the-righteous-mind"

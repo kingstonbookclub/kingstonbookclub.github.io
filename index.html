@@ -106,7 +106,7 @@
             <h2 class="section-title">Previous Reads</h2>
 
             <p class="reading-intro">
-                The books we've worked our way through so far, newest first.
+                Here are the books we've read so far, to give you an idea of what you're signing up for.
             </p>
 
             <div class="previous-reads-grid">
@@ -116,6 +116,7 @@
                         <img src="{{ site.baseurl }}{{ book.image }}" alt="{{ book.title }} book cover" class="previous-read-cover" loading="lazy" decoding="async">
                     </div>
                     <div class="previous-read-meta">
+                        {% if book.genre %}<span class="previous-read-genre">{{ book.genre }}</span>{% endif %}
                         <span class="previous-read-title">{{ book.title }}</span>
                         <span class="previous-read-author">{{ book.author }}</span>
                         {% if book.dates %}<span class="previous-read-dates">{{ book.dates }}</span>{% endif %}
