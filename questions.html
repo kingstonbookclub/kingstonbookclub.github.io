@@ -1,0 +1,119 @@
+---
+---
+{%- assign qdata = site.data["discussion-questions"] -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discussion Questions - Kingston Book Club</title>
+    <meta name="description" content="Every set of discussion questions the Kingston Book Club has read from, newest meeting first.">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="blog-styles.css">
+    <link rel="stylesheet" href="questions-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body class="noise">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="index.html" class="nav-link">HOME</a>
+            <a href="blog.html" class="nav-link">BLOG</a>
+            <a href="questions.html" class="nav-link active">QUESTIONS</a>
+            <a href="/leaderboard/" class="nav-link">LEADERBOARD</a>
+        </div>
+    </nav>
+
+    <!-- Discussion Questions -->
+    <section class="questions">
+        <div class="questions-content">
+            <h1 class="blog-title">DISCUSSION<br>QUESTIONS</h1>
+
+            <p class="blog-description">
+                Every set of questions the club has met on, newest first. Each week a member
+                writes the questions and leads the discussion &mdash; the context under a question
+                is theirs too, and passages quoted from the book are set apart.
+            </p>
+
+            {%- if qdata and qdata.sets -%}
+            <div class="questions-tools">
+                <label class="questions-search-label" for="questions-search">Search</label>
+                <input type="search" id="questions-search" class="questions-search"
+                       placeholder="book, date, or anything in a question&hellip;"
+                       autocomplete="off" spellcheck="false">
+                <p class="questions-count" id="questions-count"
+                   data-total="{{ qdata.sets | size }}">{{ qdata.sets | size }} meetings</p>
+            </div>
+
+            <div class="questions-list" id="questions-list">
+                {%- assign sets_by_year = qdata.sets | group_by: "year" -%}
+                {%- for year in sets_by_year -%}
+                <h2 class="questions-year" data-year="{{ year.name }}">{{ year.name }}</h2>
+
+                {%- for set in year.items -%}
+                <details class="qset" id="m-{{ set.slug }}"{% if forloop.first and forloop.parentloop.first %} open{% endif %}>
+                    <summary class="qset-head">
+                        <span class="qset-head-main">
+                            <span class="qset-date">{{ set.short_date | default: set.date_label }}</span>
+                            <span class="qset-title">{{ set.title }}</span>
+                            <span class="qset-meta">
+                                {%- if set.count and set.count > 0 -%}
+                                    {{ set.count }} question{% if set.count != 1 %}s{% endif %}
+                                {%- endif -%}
+                                {%- if set.writer and set.writer != "" %} &middot; written by {{ set.writer }}{% endif -%}
+                            </span>
+                        </span>
+                        <span class="qset-icon" aria-hidden="true"></span>
+                    </summary>
+
+                    <div class="qset-body">
+                        <p class="qset-when">{{ set.date_label }}{% if set.time and set.time != "" %} &middot; {{ set.time }}{% endif %}</p>
+                        {%- for block in set.blocks -%}
+                            {%- if block.kind == "subhead" -%}
+                                <h3 class="q-subhead">{{ block.text }}</h3>
+                            {%- elsif block.kind == "label" -%}
+                                <h4 class="q-label">{{ block.text }}</h4>
+                            {%- elsif block.kind == "quote" -%}
+                                <blockquote class="q-quote">{{ block.html }}</blockquote>
+                            {%- elsif block.kind == "note" -%}
+                                <p class="q-note">{{ block.html }}</p>
+                            {%- else -%}
+                                <p class="q-text">{{ block.html }}</p>
+                            {%- endif -%}
+                        {%- endfor -%}
+                    </div>
+                </details>
+                {%- endfor -%}
+                {%- endfor -%}
+            </div>
+
+            <p class="questions-empty" id="questions-empty" hidden>
+                Nothing matches that &mdash; try a book title, a month, or a word from a question.
+            </p>
+
+            {%- if qdata.source and qdata.source != "" %}
+            <p class="questions-source">
+                These are pulled from the club's
+                <a href="{{ qdata.source }}" target="_blank" rel="noopener">discussion questions doc</a>,
+                which is where new sets get written.
+            </p>
+            {%- endif -%}
+
+            {%- else -%}
+            <p class="questions-empty-state">
+                The questions haven't synced yet. They'll appear here once the next sync runs.
+            </p>
+            {%- endif -%}
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-text">&copy; 2026 KBC ALL Rights Reserved</p>
+    </footer>
+
+    <script src="questions-script.js"></script>
+</body>
+</html>

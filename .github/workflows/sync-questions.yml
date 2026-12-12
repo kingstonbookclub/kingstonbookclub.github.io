@@ -1,0 +1,68 @@
+name: Sync discussion questions from Google Doc
+
+# Publishes the club's discussion questions - the ones written up each week in
+# the shared Google Doc - into _data/discussion-questions.yml, which
+# questions.html renders.
+#
+# The doc has to be published to the web (File > Share > Publish to web) and its
+# .../pub address stored as the QUESTIONS_DOC_URL repository variable. Nothing
+# else is needed: the published page is public, so there's no API key.
+#
+# To change what's on the site, edit the doc. Each meeting is a HEADING 2 with
+# the book and chapters, a HEADING 3 with the meeting date, and then the
+# questions: bold for a "Question N" label, bold italic for a chapter or
+# article title, italic for the context under a question, indented for a
+# passage quoted from the book.
+
+on:
+  schedule:
+    # 6:30am Jamaica time (UTC-5), just after the calendar sync.
+    - cron: "30 11 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview only - show what would change without committing"
+        type: boolean
+        default: false
+
+# Shared with the calendar and gallery syncs so the three never push over each other.
+concurrency:
+  group: site-content-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    env:
+      QUESTIONS_DOC_URL: ${{ vars.QUESTIONS_DOC_URL }}
+      DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Sync
+        run: python scripts/sync_questions.py
+
+      - name: Commit changes
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "KBC Questions Bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/discussion-questions.yml
+          if git diff --staged --quiet; then
+            echo "Questions already up to date."
+            exit 0
+          fi
+          git commit -m "Questions: sync from Google Doc"
+          git push
+          echo "Pushed. The site rebuilds in a minute or two."

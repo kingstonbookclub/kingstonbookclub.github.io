@@ -1,0 +1,366 @@
+/* Discussion questions page.
+   The shared chrome - body, noise, navbar, footer, .blog-title,
+   .blog-description - comes from blog-styles.css. */
+
+.questions {
+    width: 100%;
+    padding: 0 40px 80px 40px;
+    display: flex;
+    justify-content: center;
+    flex: 1;
+}
+
+.questions-content {
+    width: 100%;
+    max-width: 900px;
+}
+
+/* Search */
+.questions-tools {
+    margin: 0 0 20px 0;
+}
+
+.questions-search-label {
+    display: block;
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #666666;
+    margin-bottom: 8px;
+}
+
+.questions-search {
+    width: 100%;
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    font-size: 17px;
+    color: #333333;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #333333;
+    padding: 12px 2px;
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.questions-search::placeholder {
+    color: #999999;
+}
+
+.questions-search:focus {
+    outline: none;
+    border-bottom-color: #666666;
+}
+
+.questions-count {
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    font-size: 14px;
+    color: #666666;
+    margin-top: 10px;
+}
+
+/* Year divider */
+.questions-year {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #333333;
+    margin: 55px 0 0 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #333333;
+}
+
+.questions-year:first-child {
+    margin-top: 30px;
+}
+
+/* One meeting */
+.qset {
+    border-bottom: 1px solid #D8D8D4;
+}
+
+.qset-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 2px;
+    cursor: pointer;
+    list-style: none;
+    transition: opacity 0.3s;
+}
+
+.qset-head::-webkit-details-marker {
+    display: none;
+}
+
+.qset-head:hover {
+    opacity: 0.65;
+}
+
+.qset-head:focus-visible {
+    outline: 2px solid #333333;
+    outline-offset: 3px;
+}
+
+.qset-head-main {
+    display: block;
+    flex: 1;
+    min-width: 0;
+}
+
+.qset-date {
+    display: block;
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #666666;
+    margin-bottom: 7px;
+}
+
+.qset-title {
+    display: block;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #333333;
+}
+
+.qset-meta {
+    display: block;
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    font-size: 14px;
+    color: #666666;
+    margin-top: 7px;
+}
+
+.qset-icon {
+    flex-shrink: 0;
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    font-size: 22px;
+    line-height: 1.2;
+    color: #333333;
+    width: 22px;
+    text-align: right;
+}
+
+.qset-icon::before {
+    content: '+';
+}
+
+.qset[open] .qset-icon::before {
+    content: '\2212';
+}
+
+/* The questions themselves */
+.qset-body {
+    padding: 6px 2px 40px 2px;
+}
+
+.qset-when {
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    font-size: 14px;
+    color: #999999;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+.q-subhead {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 19px;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.5;
+    color: #333333;
+    margin: 45px 0 5px 0;
+}
+
+.q-subhead:first-of-type {
+    margin-top: 10px;
+}
+
+.q-label {
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #333333;
+    margin: 38px 0 14px 0;
+}
+
+.q-text {
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    font-size: 18px;
+    line-height: 1.9;
+    color: #333333;
+    margin-bottom: 18px;
+}
+
+.q-note {
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    font-size: 16px;
+    line-height: 1.85;
+    color: #666666;
+    margin-bottom: 18px;
+}
+
+.q-quote {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #444444;
+    border-left: 3px solid #333333;
+    padding: 2px 0 2px 22px;
+    margin: 0 0 18px 0;
+}
+
+/* A passage quoted over several paragraphs reads as one block, not several. */
+.q-quote + .q-quote {
+    margin-top: -18px;
+    padding-top: 16px;
+}
+
+.q-quote em,
+.q-note em,
+.q-text em {
+    font-style: italic;
+}
+
+.qset-body a {
+    color: #333333;
+    border-bottom: 1px dotted #333333;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.qset-body a:hover {
+    opacity: 0.6;
+}
+
+/* Footnotes */
+.questions-empty,
+.questions-empty-state {
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #666666;
+    margin-top: 35px;
+}
+
+.questions-source {
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #666666;
+    margin-top: 50px;
+}
+
+.questions-source a {
+    color: #333333;
+    border-bottom: 1px dotted #333333;
+    text-decoration: none;
+}
+
+.questions-source a:hover {
+    opacity: 0.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .questions {
+        padding: 0 30px 60px 30px;
+    }
+
+    .questions-year {
+        font-size: 22px;
+        margin-top: 45px;
+    }
+
+    .qset-head {
+        padding: 20px 0;
+    }
+
+    .qset-title {
+        font-size: 18px;
+    }
+
+    .q-subhead {
+        font-size: 17px;
+    }
+
+    .q-text {
+        font-size: 17px;
+    }
+
+    .q-note {
+        font-size: 15.5px;
+    }
+
+    .q-quote {
+        font-size: 16px;
+        padding-left: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .questions {
+        padding: 0 20px 40px 20px;
+    }
+
+    .questions-search {
+        font-size: 16px;
+    }
+
+    .questions-year {
+        font-size: 20px;
+    }
+
+    .qset-head {
+        gap: 12px;
+    }
+
+    .qset-date {
+        font-size: 12px;
+    }
+
+    .qset-title {
+        font-size: 17px;
+    }
+
+    .qset-meta {
+        font-size: 13px;
+    }
+
+    .qset-body {
+        padding-bottom: 32px;
+    }
+
+    .q-label {
+        font-size: 13px;
+        margin-top: 32px;
+    }
+
+    .q-text {
+        font-size: 16px;
+    }
+
+    .q-note {
+        font-size: 15px;
+    }
+
+    .q-quote {
+        font-size: 15.5px;
+        padding-left: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .qset-head {
+        transition: none;
+    }
+}

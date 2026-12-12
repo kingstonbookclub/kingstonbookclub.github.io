@@ -397,3 +397,22 @@ body::after {
         font-size: 16px;
     }
 }
+
+/* Navigation on small screens - the tabs have to fit across a phone. */
+@media (max-width: 700px) {
+    .nav-content {
+        justify-content: center;
+    }
+
+    .nav-link {
+        font-size: 13px;
+        padding: 18px 14px;
+    }
+}
+
+@media (max-width: 380px) {
+    .nav-link {
+        font-size: 12px;
+        padding: 16px 9px;
+    }
+}
