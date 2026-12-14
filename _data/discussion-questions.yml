@@ -4,7 +4,7 @@
 # Google Doc of discussion questions. To change what's here, edit the doc.
 
 source: https://docs.google.com/document/d/e/2PACX-1vR_9hJjy6-p_hFMWuWaCGmbaaLU6xVM5kY6ocK0Kh6n7_um0TrzFIfQJyoX5xfhzha-JpGpjokn8-Rn/pub
-updated: '2026-12-12'
+updated: '2026-12-14'
 sets:
 - title: “Born Fi’ Dead” Chapters 3 & 4
   date: '2026-12-12'
@@ -14,7 +14,7 @@ sets:
   time: 10AM
   writer: Akeem
   slug: '2026-12-12'
-  count: 5
+  count: 4
   blocks:
   - kind: subhead
     text: 'Chapter 3: “Brambles”'
@@ -76,18 +76,6 @@ sets:
   - kind: text
     text: When, if ever, have you found yourself excusing harm because you sympathize with the cause, and who usually bears the cost (be it injury, displacement, death, etc?)
     html: When, if ever, have you found yourself excusing harm because you sympathize with the cause, and who usually bears the cost (be it injury, displacement, death, etc?)
-  - kind: label
-    text: Question 5 - Looking across Chapters 1–4
-    html: <strong>Question 5 - Looking across Chapters 1–4</strong>
-  - kind: note
-    text: The book begins with a posse killing in Brooklyn, then takes us back to Gunst’s arrival in Kingston. Through Brambles, we encounter the everyday life of Central Kingston; through Chronicles, we trace how party politics and violence developed from labour struggles and street-level conflict into armed gangs. As Brambles puts it, some men went north hoping to “get rich in a New York minute”, but “maybe they never come home at all, except in a coffin.”
-    html: <em>The book begins with a posse killing in Brooklyn, then takes us back to Gunst’s arrival in Kingston. Through Brambles, we encounter the everyday life of Central Kingston; through Chronicles, we trace how party politics and violence developed from labour struggles and street-level conflict into armed gangs. As Brambles puts it, some men went north hoping to “get rich in a New York minute”, but “maybe they never come home at all, except in a coffin.”</em>
-  - kind: text
-    text: By this point, what story do you think Gunst is building about the relationship between political power, everyday life, and the gangs’ movement overseas? Do the gangs seem like a departure from politics, an extension of it (or, perhaps, something more complicated?)
-    html: By this point, what story do you think Gunst is building about the relationship between political power, everyday life, and the gangs’ movement overseas? Do the gangs seem like a departure from politics, an extension of it (or, perhaps, something more complicated?)
-  - kind: text
-    text: How are you feeling about where this book is going, and what do you hope the next sections explore?
-    html: How are you feeling about where this book is going, and what do you hope the next sections explore?
 - title: “Born Fi’ Dead” Chapters 1 & 2
   date: '2026-12-05'
   date_label: December 5, 2026
